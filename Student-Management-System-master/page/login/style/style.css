@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;600;700&display=swap');
+
+/* =========================================
+   PREMIUM LOGIN PAGE - ENHANCED UI
+   ========================================= */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body,
+html {
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+	font-family: 'Inter', 'Nunito', sans-serif;
+	background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+	background-size: 400% 400%;
+	animation: gradientShift 12s ease infinite;
+	position: relative;
+	overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+	0% {
+		background-position: 0% 50%;
+	}
+
+	50% {
+		background-position: 100% 50%;
+	}
+
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+/* ---- Glassmorphism Login Box ---- */
+#login-box {
+	position: relative;
+	z-index: 9999;
+	margin: 0 auto;
+	margin-top: 60px;
+	color: #fff;
+	background: rgba(255, 255, 255, 0.08);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	height: auto;
+	width: 420px;
+	max-width: 95vw;
+	padding: 0;
+	border-radius: 20px;
+	box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+	overflow: hidden;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#login-box:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 35px 70px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Header strip */
+.header_box {
+	background: linear-gradient(90deg, #6c63ff, #a855f7, #ec4899);
+	padding: 14px 22px;
+	margin: 0;
+	color: #ffffff;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+	border-radius: 0;
+}
+
+/* Logo / title area */
+#login-box .logo {
+	padding: 28px 30px 0 30px;
+	text-align: center;
+}
+
+#login-box .logo .logo-caption {
+	font-family: 'Poppins', sans-serif;
+	font-size: 1.7rem;
+	font-weight: 700;
+	color: white;
+	text-align: center;
+	margin: 0;
+	background: linear-gradient(90deg, #a78bfa, #f472b6);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+/* Controls / form area */
+#login-box .controls {
+	padding: 22px 30px 0 30px;
+}
+
+/* Input containers */
+.input-container {
+	display: flex;
+	width: 100%;
+	margin-bottom: 14px;
+	border-radius: 10px;
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-container:focus-within {
+	border-color: rgba(167, 139, 250, 0.7);
+	box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+}
+
+.icon {
+	padding: 0 14px;
+	background: rgba(167, 139, 250, 0.25);
+	color: #a78bfa;
+	height: 48px;
+	font-size: 18px;
+	min-width: 52px;
+	text-align: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 0;
+	flex-shrink: 0;
+}
+
+.input-field {
+	width: 100%;
+	outline: none;
+	border: none !important;
+	border-radius: 0 !important;
+	background: rgba(255, 255, 255, 0.07) !important;
+	color: white !important;
+	font-family: 'Inter', sans-serif;
+	font-size: 15px;
+	height: 48px;
+	padding: 0 14px;
+	transition: background 0.2s;
+}
+
+.input-field::placeholder {
+	color: rgba(255, 255, 255, 0.45);
+}
+
+.input-field:focus {
+	background: rgba(255, 255, 255, 0.12) !important;
+	box-shadow: none !important;
+}
+
+/* Login button */
+#login-box button.btn-custom {
+	border-radius: 12px;
+	margin-top: 8px;
+	margin-bottom: 4px;
+	padding: 13px 20px;
+	background: linear-gradient(135deg, #6c63ff, #a855f7);
+	font-size: 16px !important;
+	font-weight: 600;
+	border: none;
+	color: white;
+	font-family: 'Inter', sans-serif;
+	letter-spacing: 0.5px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	width: 100%;
+	position: relative;
+	overflow: hidden;
+}
+
+#login-box button.btn-custom::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(135deg, #a855f7, #ec4899);
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+#login-box button.btn-custom:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 25px rgba(108, 99, 255, 0.5);
+}
+
+#login-box button.btn-custom:hover::after {
+	opacity: 1;
+}
+
+#login-box button.btn-custom span,
+#login-box button.btn-custom>*:not(::after) {
+	position: relative;
+	z-index: 1;
+}
+
+#login-box button.btn-custom:focus {
+	outline: none;
+}
+
+#login-box button.btn-custom:active {
+	transform: translateY(0);
+}
+
+/* Error message */
+.error_msg {
+	margin: 10px 0px 12px 0px;
+	text-align: center;
+	font-weight: 600;
+	font-size: 13px;
+	padding: 10px 14px;
+	border-color: rgba(248, 113, 113, 0.5);
+	border-width: 1px;
+	border-style: solid;
+	border-radius: 10px;
+	background: rgba(248, 113, 113, 0.12);
+	color: #fca5a5;
+}
+
+.error_icon {
+	font-size: 18px;
+}
+
+/* Footer area */
+.footer_login {
+	background: rgba(0, 0, 0, 0.25) !important;
+	padding: 14px 20px;
+	margin-top: 24px;
+	color: rgba(255, 255, 255, 0.6);
+	font-size: 13px;
+	text-align: center;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer_login a {
+	color: #a78bfa;
+	font-weight: 600;
+	text-decoration: none;
+	transition: color 0.2s;
+}
+
+.footer_login a:hover {
+	color: #f472b6;
+}
+
+/* Particle background */
+#particles-js {
+	width: 100%;
+	height: 100%;
+	background-size: cover;
+	background-position: 50% 50%;
+	position: fixed;
+	top: 0px;
+	z-index: 1;
+}
+
+/* Loader overlay */
+#loader_area {
+	padding: 20px 30px;
+	text-align: center;
+}
+
+/* ---- Loader animation ---- */
+.lds-ellipsis {
+	position: relative;
+}
+
+.lds-ellipsis>div {
+	position: absolute;
+	-webkit-transform: translate(-50%, -50%);
+	transform: translate(-50%, -50%);
+	width: 44px;
+	height: 44px;
+}
+
+.lds-ellipsis div>div {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #a78bfa;
+	position: absolute;
+	top: 100px;
+	left: 32px;
+	animation: lds-ellipsis 2s cubic-bezier(0, 0.5, 0.5, 1) infinite forwards;
+}
+
+.lds-ellipsis div:nth-child(1) div {
+	animation: lds-ellipsis2 2s cubic-bezier(0, 0.5, 0.5, 1) infinite forwards;
+	background: #6c63ff;
+}
+
+.lds-ellipsis div:nth-child(2) div {
+	animation-delay: -1s;
+	background: #a855f7;
+}
+
+.lds-ellipsis div:nth-child(3) div {
+	animation-delay: -0.5s;
+	background: #ec4899;
+}
+
+.lds-ellipsis div:nth-child(4) div {
+	animation-delay: 0s;
+	background: #f472b6;
+}
+
+.lds-ellipsis div:nth-child(5) div {
+	animation: lds-ellipsis3 2s cubic-bezier(0, 0.5, 0.5, 1) infinite forwards;
+	background: #6c63ff;
+}
+
+.lds-ellipsis {
+	width: 200px !important;
+	height: 200px !important;
+	-webkit-transform: translate(-100px, -100px) scale(1) translate(100px, 100px);
+	transform: translate(-100px, -100px) scale(1) translate(100px, 100px);
+}
+
+@keyframes lds-ellipsis {
+	0% {
+		left: 32px;
+		transform: scale(0);
+	}
+
+	25% {
+		left: 32px;
+		transform: scale(1);
+	}
+
+	50% {
+		left: 100px;
+	}
+
+	75% {
+		left: 168px;
+		transform: scale(1);
+	}
+
+	100% {
+		left: 168px;
+		transform: scale(0);
+	}
+}
+
+@keyframes lds-ellipsis2 {
+	0% {
+		transform: scale(1);
+	}
+
+	25%,
+	100% {
+		transform: scale(0);
+	}
+}
+
+@keyframes lds-ellipsis3 {
+
+	0%,
+	25% {
+		left: 32px;
+		transform: scale(0);
+	}
+
+	50% {
+		left: 32px;
+		transform: scale(1);
+	}
+
+	75% {
+		left: 100px;
+	}
+
+	100% {
+		left: 168px;
+		transform: scale(1);
+	}
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+	#login-box {
+		width: 95vw;
+		margin-top: 30px;
+	}
+}
